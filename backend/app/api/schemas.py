@@ -1,18 +1,39 @@
 from __future__ import annotations
 
 from datetime import datetime
-from typing import Any
+from typing import Annotated, Any
+from uuid import UUID
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, NaiveDatetime
 
 
-class EntryCreate(BaseModel):
+class EntryBase(BaseModel):
     category: str = Field(min_length=1)
     amount: float = Field(ge=0)
     date: datetime | None = None
 
 
+class EntryCreate(EntryBase):
+    pass
+
+
+class EntryUpdate(EntryBase):
+    pass
+
+
+class BalanceInput(BaseModel):
+    category: str = Field(min_length=1)
+    amount: float = Field(ge=0, allow_inf_nan=False)
+
+
+class BalanceBatch(BaseModel):
+    request_id: UUID
+    date: NaiveDatetime
+    balances: list[BalanceInput] = Field(min_length=1)
+
+
 class EntryOut(BaseModel):
+    id: str
     date: datetime
     category: str
     amount: float
@@ -49,9 +70,24 @@ class GoalSettings(BaseModel):
     years: int = Field(default=5, ge=1, le=60)
 
 
+Rate = Annotated[float, Field(ge=-1, le=10, allow_inf_nan=False)]
+Contribution = Annotated[float, Field(ge=-1e8, le=1e8, allow_inf_nan=False)]
+
+
+class ProjectionSettings(BaseModel):
+    """What the user chose in Proyección. A category without a contribution uses the automatic one."""
+
+    years: int = Field(default=5, ge=1, le=40)
+    lookback_months: int = Field(default=6, ge=1, le=24)
+    rates: dict[str, Rate] = {}
+    contributions: dict[str, Contribution] = {}
+
+
 class DashboardRequest(BaseModel):
-    interest_rates: dict[str, float] | None = None
-    months_to_analyze: int = Field(default=10, ge=1, le=60)
+    interest_rates: dict[str, Rate] | None = None
+    contributions: dict[str, Contribution] = {}
+    months_to_analyze: int = Field(default=6, ge=1, le=60)
+    lookback_months: int | None = Field(default=None, ge=1, le=60)
     projection_years: int = Field(default=5, ge=1, le=60)
     scenario: ScenarioSettings = ScenarioSettings()
     goal: GoalSettings = GoalSettings()

@@ -27,4 +27,6 @@ La primera vez instalará dependencias (Python y npm) y hará el build del front
 - `POST /api/v1/history`
 - `GET /api/v1/balances/latest`
 - `POST /api/v1/analytics/dashboard`
+- `POST /api/v1/properties`, `PUT` / `DELETE /api/v1/properties/{id}`, `POST /api/v1/properties/{id}/restore`
+- `GET` / `PUT /api/v1/settings/projection`
 

@@ -1,0 +1,80 @@
+.property .money-toast button { color:inherit; background:none; border:none; font-size:1.2rem; cursor:pointer; }
+.property { display:grid; grid-template-columns:minmax(0,1fr); gap:16px; font-variant-numeric:tabular-nums; }
+.home-title,.home-flex,.home-ledger div,.home-event,.cash-warning { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.home-title { flex-wrap:wrap; padding:6px 0; }
+.home-title h1 { font-size:1.75rem; letter-spacing:-.04em; line-height:1.1; margin:0; }
+.property p,.balance-dialog p { margin:6px 0 0; color:var(--money-muted); font-size:.88rem; line-height:1.45; }
+.home-panel { min-width:0; border:1px solid var(--money-border); background:var(--money-surface); border-radius:16px; padding:clamp(16px,2vw,26px); }
+.home-panel h2 { font-size:1.13rem; margin:0; letter-spacing:-.02em; color:var(--money-text); }
+.home-hero { background:radial-gradient(ellipse at top left,#193933,transparent 70%),var(--money-surface); display:flex; flex-direction:column; }
+.home-flex,.curve-labels { font-size:.9rem; color:var(--money-muted); }
+.home-tag { padding:3px 9px; border:1px solid #42665f; color:var(--money-accent); border-radius:20px; font-size:.8rem; }
+.home-total,.home-amount { font-size:clamp(2rem,4.4vw,3.8rem); font-weight:740; letter-spacing:-.055em; line-height:1.12; margin-top:10px; }
+.home-amount { font-size:2.25rem; }
+.ownership { display:flex; height:15px; border-radius:5px; background:#ffab91; overflow:hidden; margin:26px 0 12px; }
+.ownership span { background:var(--money-accent); box-shadow:2px 0 var(--money-surface); }
+.home-flex strong { display:block; font-size:clamp(1rem,1.7vw,1.42rem); color:var(--money-text); letter-spacing:-.02em; }
+.align-end { text-align:right; }
+.home-progress { margin-top:auto; padding-top:22px; }
+.home-progress progress { display:block; width:100%; height:7px; margin:7px 0 10px; accent-color:var(--money-accent); }
+.home-ledger { margin:12px 0; font-size:.94rem; }
+.home-ledger div,.home-event { border-bottom:1px solid var(--money-border); padding:9px 0; }
+.home-ledger dt { color:var(--money-muted); }
+.home-ledger dd { margin:0; font-weight:680; text-align:right; }
+.curve-labels { display:flex; gap:6px 18px; flex-wrap:wrap; margin-top:15px; }
+.home-chart { height:clamp(260px,36dvh,460px); margin-top:16px; font-size:12px; }
+.home-chart .recharts-cartesian-axis-tick-value { fill:var(--money-muted); }
+.property input[type=range] { width:100%; margin:0; accent-color:var(--money-accent); cursor:pointer; }
+.payment-scroll { overflow-x:auto; margin:16px 0; }
+.payment-scroll table { width:100%; font-size:.92rem; white-space:nowrap; border-collapse:collapse; }
+.payment-scroll :is(td,th) { text-align:right; padding:10px; border-bottom:1px solid var(--money-border); }
+.payment-scroll :is(td,th):first-child { text-align:left; }
+.payment-scroll th { color:var(--money-muted); font-weight:550; }
+.next-payment { background:#173832; color:var(--money-accent); }
+.home-flex button:not(.mantine-Select-input),.home-event,.cash-warning button { display:flex; align-items:center; background:none; color:var(--money-accent); border:none; font:inherit; font-weight:650; cursor:pointer; }
+.home-event { width:100%; text-align:left; border-bottom:1px solid var(--money-border); }
+.home-event small { display:block; color:var(--money-muted); }
+.cash-warning { font-size:.9rem; color:#ffe0ac; background:#30291f; padding:12px 16px; border-radius:10px; flex-wrap:wrap; }
+.worth-bridge { display:flex; flex-wrap:wrap; gap:6px 28px; margin-top:14px; color:var(--money-muted); font-size:.9rem; }
+.worth-bridge strong { color:var(--money-text); margin-left:5px; }
+.worth-bridge span:last-child strong { color:#ffab91; }
+@media (max-width: 39em) {
+  .money-tabs .mantine-Tabs-tabSection { display:none; }
+  .money-tabs .mantine-Tabs-tab { padding-inline:1px; font-size:clamp(.72rem,3.4vw,.86rem); }
+  .home-title > div:first-child { flex:1 0 100%; }
+  .home-title .mantine-Group-root { width:100%; }
+  .home-title button:not(.home-back) { flex:1 1 auto; padding-inline:7px; font-size:.82rem; }
+  .home-title .mantine-Button-section { display:none; }
+  .home-flex,.home-ledger { font-size:.82rem; }
+  .home-flex { gap:8px; }
+  .home-flex h2 { font-size:1rem; }
+  .curve-labels { flex-direction:column; }
+  .home-chart { height:190px; }
+  .home-total { font-size:2.4rem; }
+  .home-panel { padding:14px; }
+  .property p { font-size:.81rem; }
+  .payment-scroll table, .payment-scroll tbody { display:block; }
+  .payment-scroll thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  .payment-scroll tr { display:grid; grid-template-columns:1fr 1fr 1.15fr; gap:9px 3px; border-top:1px solid var(--money-border); padding:12px 0; }
+  .payment-scroll td { border:none; font-size:clamp(.72rem,3.55vw,.9rem); padding:0; }
+  .payment-scroll td::before { content:attr(data-label); display:block; color:var(--money-muted); font-size:.73rem; }
+  .payment-scroll td:nth-child(4) { text-align:left; }
+  .payment-scroll td:nth-child(5) { font-weight:700; }
+}
+.home-back,.revalue button { display:inline-flex; align-items:center; gap:6px; padding:0; border:0; background:none; color:var(--money-accent); font:inherit; font-size:.88rem; font-weight:650; cursor:pointer; }
+.home-back { min-height:32px; margin-bottom:4px; }
+.revalue button { margin-left:5px; }
+.money-highlights.estate-totals { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.estate-cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr)); gap:16px; }
+.estate-card { display:flex; flex-direction:column; color:inherit; font:inherit; text-align:left; cursor:pointer; }
+.estate-card:hover { background:var(--money-surface-raised); }
+.estate-card .home-flex b { color:var(--money-text); font-size:1.13rem; }
+.estate-card .ownership { height:10px; margin:14px 0 8px; }
+.estate-note,.estate-line { color:var(--money-muted); font-size:.88rem; }
+.estate-line { display:flex; justify-content:space-between; gap:10px; padding:6px 0; }
+.estate-line b { color:var(--money-text); font-weight:680; }
+.estate-empty { max-width:620px; color:var(--money-accent); }
+@media (max-width: 39em) {
+  .money-highlights.estate-totals { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .money-highlights.estate-totals > div:nth-child(3) { border-left:0; }
+}
